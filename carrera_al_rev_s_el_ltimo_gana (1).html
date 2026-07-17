@@ -1,0 +1,1493 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Carrera al Revés! - El Último Gana</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts para un diseño súper tierno y alegre -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #ffd3e8 0%, #d4f0fc 50%, #e3ffd6 100%);
+            user-select: none;
+        }
+        .font-bubble {
+            font-family: 'Fredoka One', cursive;
+        }
+        /* Efecto de arcoíris animado para textos especiales */
+        .rainbow-text {
+            background-image: linear-gradient(to left, #ff75a0, #fce38a, #95e1d3, #eaffd0, #ff75a0);
+            background-size: 200% auto;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-clip: text;
+            animation: rainbow-scroll 3s linear infinite;
+        }
+        @keyframes rainbow-scroll {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
+        /* Custom scrollbar para estética cute */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #ffb7b2;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-between p-2 md:p-4 overflow-x-hidden">
+
+    <!-- CABECERA PRINCIPAL -->
+    <header class="w-full max-w-6xl text-center my-2">
+        <h1 class="text-3xl md:text-5xl font-bubble text-pink-500 drop-shadow-[0_2px_2px_rgba(0,0,0,0.1)] tracking-wide flex justify-center items-center gap-3">
+            🌈 <span class="rainbow-text">¡CARRERA AL REVÉS!</span> 🏁
+        </h1>
+        <p class="text-sm md:text-base font-bold text-purple-600 mt-1">
+            🚙 ¡Frena todo lo que puedas! ¡El <span class="text-red-500 underline font-bubble">ÚLTIMO</span> en llegar a la meta gana! 🏆
+        </p>
+    </header>
+
+    <!-- CONTENEDOR PRINCIPAL DEL JUEGO -->
+    <main class="w-full max-w-6xl flex flex-col lg:flex-row gap-4 items-stretch justify-center flex-grow my-2">
+        
+        <!-- PANTALLA DE MENÚ / SELECCIÓN DE PERSONAJE -->
+        <div id="menuScreen" class="w-full bg-white/90 backdrop-blur-sm rounded-3xl p-6 shadow-2xl border-4 border-pink-200 flex flex-col items-center justify-center text-center">
+            <h2 class="text-2xl md:text-3xl font-bubble text-purple-700 mb-4">Elige tu Piloto Lento</h2>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 w-full max-w-4xl mb-6">
+                <!-- UNICORNIO -->
+                <div onclick="selectCharacter('unicornio')" id="char-unicornio" class="char-card border-4 border-transparent bg-pink-50 hover:bg-pink-100 rounded-2xl p-4 cursor-pointer transition-all transform hover:scale-105 flex flex-col items-center shadow-md">
+                    <div class="text-5xl mb-2">🦄</div>
+                    <h3 class="font-bubble text-pink-600 text-lg">Unicornio</h3>
+                    <p class="text-xs text-gray-500 mt-1 italic">"¡Superfrenado estelar!"</p>
+                    <div class="w-full mt-3 space-y-1 text-left text-xs">
+                        <div class="flex justify-between"><span>Freno:</span><span class="font-bold text-green-500">★★★★★</span></div>
+                        <div class="flex justify-between"><span>Motor:</span><span class="font-bold text-red-400">★★★☆☆</span></div>
+                    </div>
+                </div>
+
+                <!-- SIRENA -->
+                <div onclick="selectCharacter('sirena')" id="char-sirena" class="char-card border-4 border-transparent bg-teal-50 hover:bg-teal-100 rounded-2xl p-4 cursor-pointer transition-all transform hover:scale-105 flex flex-col items-center shadow-md">
+                    <div class="text-5xl mb-2">🧜‍♀️</div>
+                    <h3 class="font-bubble text-teal-600 text-lg">Sirena</h3>
+                    <p class="text-xs text-gray-500 mt-1 italic">"Resbalosa como pez"</p>
+                    <div class="w-full mt-3 space-y-1 text-left text-xs">
+                        <div class="flex justify-between"><span>Freno:</span><span class="font-bold text-green-500">★★★★☆</span></div>
+                        <div class="flex justify-between"><span>Motor:</span><span class="font-bold text-red-400">★★☆☆☆</span></div>
+                    </div>
+                </div>
+
+                <!-- GATO -->
+                <div onclick="selectCharacter('gato')" id="char-gato" class="char-card border-4 border-transparent bg-orange-50 hover:bg-orange-100 rounded-2xl p-4 cursor-pointer transition-all transform hover:scale-105 flex flex-col items-center shadow-md">
+                    <div class="text-5xl mb-2">🐱</div>
+                    <h3 class="font-bubble text-orange-600 text-lg">Gatito</h3>
+                    <p class="text-xs text-gray-500 mt-1 italic">"¡Súper ágil al esquivar!"</p>
+                    <div class="w-full mt-3 space-y-1 text-left text-xs">
+                        <div class="flex justify-between"><span>Freno:</span><span class="font-bold text-green-500">★★★☆☆</span></div>
+                        <div class="flex justify-between"><span>Motor:</span><span class="font-bold text-red-400">★★★★☆</span></div>
+                    </div>
+                </div>
+
+                <!-- CAPIBARA -->
+                <div onclick="selectCharacter('capibara')" id="char-capibara" class="char-card border-4 border-transparent bg-amber-50 hover:bg-amber-100 rounded-2xl p-4 cursor-pointer transition-all transform hover:scale-105 flex flex-col items-center shadow-md">
+                    <div class="text-5xl mb-2">🦦</div>
+                    <h3 class="font-bubble text-amber-700 text-lg">Capibara</h3>
+                    <p class="text-xs text-gray-500 mt-1 italic">"El rey de la relajación"</p>
+                    <div class="w-full mt-3 space-y-1 text-left text-xs">
+                        <div class="flex justify-between"><span>Freno:</span><span class="font-bold text-green-500">★★★★★</span></div>
+                        <div class="flex justify-between"><span>Motor:</span><span class="font-bold text-red-400">★☆☆☆☆</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- EXPLICACIÓN RÁPIDA -->
+            <div class="bg-purple-50 rounded-2xl p-4 max-w-2xl text-left border-2 border-purple-100 mb-6 text-sm">
+                <h4 class="font-bubble text-purple-800 text-center mb-2">💡 ¿CÓMO SE JUEGA?</h4>
+                <ul class="list-disc list-inside space-y-1 text-gray-700">
+                    <li>Mantén pulsado <b>FRENAR</b> (Flecha Izquierda / Barra Espaciadora / Botón en pantalla) para ir despacio. ¡No sobrecalientes tus frenos!</li>
+                    <li>Usa <b>ARRIBA / ABAJO</b> para cambiar de carril.</li>
+                    <li>Atrapa los <b>🐌 Caracoles</b> y <b>💩 Charcos de lodo</b> para frenar más.</li>
+                    <li>Evita las <b>⭐️ Flechas Arcoíris</b> y <b>🥕 Zanahorias</b> que te acelerarán a la fuerza.</li>
+                    <li><b>¡Dispara Estrellas Turbo!</b> (Flecha Derecha) a tus oponentes para acelerarlos y que crucen la meta antes que tú.</li>
+                </ul>
+            </div>
+
+            <button onclick="startGame()" class="px-10 py-4 bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white font-bubble text-2xl rounded-full shadow-lg transform hover:scale-105 active:scale-95 transition-all flex items-center gap-3">
+                <i class="fa-solid fa-play"></i> ¡EMPEZAR CARRERA!
+            </button>
+        </div>
+
+        <!-- ÁREA DEL JUEGO ACTIVO -->
+        <div id="gameScreen" class="hidden w-full flex flex-col lg:flex-row gap-4 flex-grow">
+            
+            <!-- PANEL LATERAL: TELEMETRÍA Y POSICIONES -->
+            <div class="w-full lg:w-1/4 flex flex-col gap-3 justify-between">
+                
+                <!-- TABLA DE POSICIONES INVERSA (EL MÁS RETRASADO VA PRIMERO) -->
+                <div class="bg-white/95 rounded-2xl p-4 shadow-md border-2 border-purple-200 flex-grow">
+                    <h3 class="font-bubble text-purple-700 text-center border-b-2 border-purple-100 pb-2 mb-3 flex justify-center items-center gap-2">
+                        🏆 Clasificación Temporal
+                    </h3>
+                    <div id="leaderboard" class="space-y-2">
+                        <!-- Se llena dinámicamente -->
+                    </div>
+                    <div class="text-center text-xs text-gray-500 mt-3 font-semibold">
+                        🏁 ¡El último lugar en la pista es el 1° en la tabla!
+                    </div>
+                </div>
+
+                <!-- ESTADÍSTICAS DEL JUGADOR ACTIVO -->
+                <div class="bg-white/95 rounded-2xl p-4 shadow-md border-2 border-pink-200 space-y-3">
+                    <h4 class="font-bubble text-pink-600 text-center border-b border-pink-100 pb-1">Telemetría de tu Kart</h4>
+                    
+                    <!-- Termómetro de Frenos -->
+                    <div>
+                        <div class="flex justify-between text-xs font-bold text-gray-700 mb-1">
+                            <span>🌡️ Temperatura de Frenos:</span>
+                            <span id="brakeTempText">0°C</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-4 overflow-hidden border border-gray-300">
+                            <div id="brakeTempBar" class="bg-gradient-to-r from-blue-400 via-orange-400 to-red-600 h-full transition-all duration-100" style="width: 0%"></div>
+                        </div>
+                        <div id="overheatAlert" class="hidden text-center text-xs text-red-600 font-bold mt-1 animate-pulse">
+                            🚨 ¡FRENOS SOBRECALENTADOS! ESPERA...
+                        </div>
+                    </div>
+
+                    <!-- Indicador de Carga de Turbo -->
+                    <div>
+                        <div class="flex justify-between text-xs font-bold text-gray-700 mb-1">
+                            <span>⭐ Estrella Turbo (Ataque):</span>
+                            <span id="turboChargeText">¡Listo!</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-3 overflow-hidden border border-gray-300">
+                            <div id="turboChargeBar" class="bg-cyan-400 h-full transition-all duration-100" style="width: 100%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Velocímetro -->
+                    <div class="flex items-center justify-between bg-purple-50 p-2 rounded-xl border border-purple-100">
+                        <span class="text-xs font-bold text-purple-800">🚀 Velocidad actual:</span>
+                        <span id="speedometer" class="font-bubble text-purple-900 text-lg">0.0 km/h</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CANVAS DE LA CARRERA Y CONTROLES TÁCTILES -->
+            <div class="flex-grow flex flex-col gap-3">
+                <!-- Barra de Progreso Superior -->
+                <div class="bg-white/95 rounded-2xl p-3 shadow-md border-2 border-blue-200">
+                    <div class="flex justify-between text-xs font-bold text-gray-600 mb-2">
+                        <span>SALIDA 🏁</span>
+                        <span class="font-bubble text-red-500">🏆 META (¡EVÍTALA!) 🏁</span>
+                    </div>
+                    <div class="relative w-full h-8 bg-gradient-to-r from-green-100 via-yellow-100 to-red-100 rounded-lg overflow-hidden border-2 border-gray-300">
+                        <!-- Marcadores de posición de los corredores -->
+                        <div id="progress-unicornio" class="absolute transition-all duration-100 text-lg top-0.5" style="left: 0%;">🦄</div>
+                        <div id="progress-sirena" class="absolute transition-all duration-100 text-lg top-0.5" style="left: 0%;">🧜‍♀️</div>
+                        <div id="progress-gato" class="absolute transition-all duration-100 text-lg top-0.5" style="left: 0%;">🐱</div>
+                        <div id="progress-capibara" class="absolute transition-all duration-100 text-lg top-0.5" style="left: 0%;">🦦</div>
+                    </div>
+                </div>
+
+                <!-- Contenedor del Lienzo del Juego -->
+                <div class="relative bg-black rounded-3xl overflow-hidden shadow-2xl border-4 border-white flex-grow flex items-center justify-center" style="min-height: 350px;">
+                    <canvas id="gameCanvas" class="w-full h-full block"></canvas>
+                </div>
+
+                <!-- BOTONES DE CONTROL EN PANTALLA (Para Móviles y Comodidad) -->
+                <div class="grid grid-cols-4 gap-2">
+                    <button id="btnLaneUp" class="py-4 bg-blue-400 active:bg-blue-500 text-white rounded-2xl shadow-md flex flex-col items-center justify-center transform active:scale-95 transition-all">
+                        <i class="fa-solid fa-arrow-up text-xl mb-1"></i>
+                        <span class="text-xs font-bold">Subir Carril</span>
+                    </button>
+                    <button id="btnLaneDown" class="py-4 bg-blue-400 active:bg-blue-500 text-white rounded-2xl shadow-md flex flex-col items-center justify-center transform active:scale-95 transition-all">
+                        <i class="fa-solid fa-arrow-down text-xl mb-1"></i>
+                        <span class="text-xs font-bold">Bajar Carril</span>
+                    </button>
+                    <button id="btnBrake" class="col-span-1 py-4 bg-red-500 active:bg-red-600 text-white rounded-2xl shadow-md flex flex-col items-center justify-center transform active:scale-95 transition-all select-none">
+                        <i class="fa-solid fa-gauge-low text-xl mb-1"></i>
+                        <span class="text-xs font-bubble">¡FRENAR!</span>
+                    </button>
+                    <button id="btnShoot" class="py-4 bg-yellow-400 active:bg-yellow-500 text-purple-900 rounded-2xl shadow-md flex flex-col items-center justify-center transform active:scale-95 transition-all">
+                        <i class="fa-solid fa-star text-xl mb-1 animate-spin"></i>
+                        <span class="text-xs font-bubble text-center leading-3">Estrella Turbo</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- PANTALLA DE RESULTADOS / GANADORES -->
+        <div id="resultsScreen" class="hidden w-full bg-white/95 backdrop-blur-sm rounded-3xl p-6 shadow-2xl border-4 border-yellow-200 flex flex-col items-center justify-center text-center">
+            <h2 class="text-4xl font-bubble text-purple-800 mb-2 rainbow-text">¡Tenemos los Resultados!</h2>
+            <p class="text-lg text-gray-600 mb-6 font-semibold">El último que cruzó la meta ha sido coronado como el más relajado y ganador.</p>
+
+            <!-- PODIO -->
+            <div class="flex items-end justify-center gap-4 w-full max-w-2xl mb-8">
+                <!-- 2do Lugar (El penúltimo en cruzar la meta, es decir, ¡muy lento!) -->
+                <div class="flex flex-col items-center w-28 md:w-36">
+                    <div id="podium2-icon" class="text-5xl md:text-6xl mb-2">🐱</div>
+                    <div id="podium2-name" class="font-bubble text-purple-700 text-sm md:text-base">Gatito</div>
+                    <div class="bg-gray-200 border-2 border-gray-300 w-full rounded-t-xl h-24 flex flex-col items-center justify-center shadow-inner">
+                        <span class="text-3xl font-bubble text-gray-500">2°</span>
+                        <span class="text-xs font-bold text-gray-600">¡Súper Lento!</span>
+                    </div>
+                </div>
+
+                <!-- 1er Lugar (El ÚLTIMO absoluto en cruzar la meta, ¡EL REY DE LA LENTITUD!) -->
+                <div class="flex flex-col items-center w-36 md:w-48">
+                    <div class="text-3xl animate-bounce mb-1">👑</div>
+                    <div id="podium1-icon" class="text-6xl md:text-7xl mb-2">🦦</div>
+                    <div id="podium1-name" class="font-bubble text-yellow-600 text-base md:text-lg">Capibara</div>
+                    <div class="bg-yellow-100 border-4 border-yellow-400 w-full rounded-t-2xl h-36 flex flex-col items-center justify-center shadow-lg">
+                        <span class="text-5xl font-bubble text-yellow-500">1°</span>
+                        <span class="text-xs md:text-sm font-bubble text-yellow-600">🏆 EL ÚLTIMO 🏆</span>
+                    </div>
+                </div>
+
+                <!-- 3er Lugar -->
+                <div class="flex flex-col items-center w-28 md:w-36">
+                    <div id="podium3-icon" class="text-5xl md:text-6xl mb-2">🧜‍♀️</div>
+                    <div id="podium3-name" class="font-bubble text-teal-700 text-sm md:text-base">Sirena</div>
+                    <div class="bg-orange-100 border-2 border-orange-200 w-full rounded-t-xl h-16 flex flex-col items-center justify-center shadow-inner">
+                        <span class="text-2xl font-bubble text-orange-500">3°</span>
+                        <span class="text-xs font-bold text-orange-600">Lento</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Último de verdad (el que llegó primero a la meta, o sea, ¡el perdedor!) -->
+            <div class="bg-red-50 border border-red-200 rounded-2xl p-3 max-w-md mb-8 flex items-center gap-3">
+                <span class="text-3xl">🐢</span>
+                <div class="text-left">
+                    <p class="text-xs font-bold text-red-500">Mención de Deshonor (Por acelerado):</p>
+                    <p class="text-sm font-bold text-red-800" id="podium4-name">Unicornio llegó primero en la posición 4.</p>
+                </div>
+            </div>
+
+            <!-- Acciones -->
+            <div class="flex flex-wrap justify-center gap-4">
+                <button onclick="restartGame()" class="px-8 py-3 bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white font-bubble text-lg rounded-full shadow-md transform hover:scale-105 active:scale-95 transition-all">
+                    🎯 Jugar otra vez
+                </button>
+                <button onclick="goToMenu()" class="px-8 py-3 bg-gray-200 hover:bg-gray-300 text-gray-700 font-bubble text-lg rounded-full shadow-md transform hover:scale-105 active:scale-95 transition-all">
+                    🏠 Cambiar de Personaje
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="w-full text-center text-xs text-purple-700 font-bold my-2 py-1">
+        🌈 ¡Hecho con amor y muchos colores! Controla el freno con la <b>Tecla Flecha Izquierda</b> o <b>Barra Espaciadora</b> en tu teclado.
+    </footer>
+
+    <!-- SINTETIZADOR DE AUDIO (Web Audio API) -->
+    <script>
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        
+        function playSound(type) {
+            try {
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+                
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                
+                const now = audioCtx.currentTime;
+                
+                if (type === 'brake') {
+                    // Squeal de frenado
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(300, now);
+                    osc.frequency.exponentialRampToValueAtTime(150, now + 0.15);
+                    gain.gain.setValueAtTime(0.08, now);
+                    gain.gain.linearRampToValueAtTime(0.01, now + 0.15);
+                    osc.start(now);
+                    osc.stop(now + 0.15);
+                } else if (type === 'overheat') {
+                    // Sonido de alerta
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(600, now);
+                    osc.frequency.setValueAtTime(450, now + 0.1);
+                    gain.gain.setValueAtTime(0.1, now);
+                    gain.gain.linearRampToValueAtTime(0.01, now + 0.25);
+                    osc.start(now);
+                    osc.stop(now + 0.25);
+                } else if (type === 'boost') {
+                    // Zoom de acelerador
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(100, now);
+                    osc.frequency.exponentialRampToValueAtTime(1200, now + 0.4);
+                    gain.gain.setValueAtTime(0.12, now);
+                    gain.gain.linearRampToValueAtTime(0.01, now + 0.4);
+                    osc.start(now);
+                    osc.stop(now + 0.4);
+                } else if (type === 'splat') {
+                    // Caída en el lodo
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(120, now);
+                    osc.frequency.exponentialRampToValueAtTime(40, now + 0.3);
+                    gain.gain.setValueAtTime(0.2, now);
+                    gain.gain.linearRampToValueAtTime(0.01, now + 0.3);
+                    osc.start(now);
+                    osc.stop(now + 0.3);
+                } else if (type === 'shoot') {
+                    // Disparo de estrella turbo
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(800, now);
+                    osc.frequency.exponentialRampToValueAtTime(150, now + 0.2);
+                    gain.gain.setValueAtTime(0.1, now);
+                    gain.gain.linearRampToValueAtTime(0.01, now + 0.2);
+                    osc.start(now);
+                    osc.stop(now + 0.2);
+                } else if (type === 'win') {
+                    // Fanfarria alegre
+                    const notes = [261.63, 329.63, 392.00, 523.25]; // C, E, G, C
+                    notes.forEach((freq, idx) => {
+                        const noteOsc = audioCtx.createOscillator();
+                        const noteGain = audioCtx.createGain();
+                        noteOsc.connect(noteGain);
+                        noteGain.connect(audioCtx.destination);
+                        noteOsc.type = 'sine';
+                        noteOsc.frequency.setValueAtTime(freq, now + idx * 0.1);
+                        noteGain.gain.setValueAtTime(0.1, now + idx * 0.1);
+                        noteGain.gain.linearRampToValueAtTime(0.01, now + idx * 0.1 + 0.3);
+                        noteOsc.start(now + idx * 0.1);
+                        noteOsc.stop(now + idx * 0.1 + 0.3);
+                    });
+                }
+            } catch (e) {
+                console.log("Audio fallido o bloqueado");
+            }
+        }
+    </script>
+
+    <!-- LÓGICA DEL JUEGO -->
+    <script>
+        // Configuración de personajes
+        const CHARACTERS = {
+            unicornio: {
+                name: 'Unicornio',
+                emoji: '🦄',
+                color: '#ff9cee',
+                baseSpeed: 2.8,
+                brakePower: 0.24,
+                carStyle: 'pink'
+            },
+            sirena: {
+                name: 'Sirena',
+                emoji: '🧜‍♀️',
+                color: '#95e1d3',
+                baseSpeed: 2.5,
+                brakePower: 0.18,
+                carStyle: 'teal'
+            },
+            gato: {
+                name: 'Gatito',
+                emoji: '🐱',
+                color: '#ffb7b2',
+                baseSpeed: 3.2,
+                brakePower: 0.15,
+                carStyle: 'orange'
+            },
+            capibara: {
+                name: 'Capibara',
+                emoji: '🦦',
+                color: '#e2f0cb',
+                baseSpeed: 2.2,
+                brakePower: 0.22,
+                carStyle: 'wood'
+            }
+        };
+
+        // Estado global del juego
+        let playerChar = 'unicornio';
+        let gameState = 'menu'; // menu, playing, finished
+        let canvas, ctx;
+        let animationFrameId;
+        let trackLength = 4000; // Largo total de la carrera
+        let roadOffset = 0; // Para la animación de desplazamiento de la calle
+
+        // Teclado
+        const keys = {
+            ArrowLeft: false,
+            ArrowUp: false,
+            ArrowDown: false,
+            ArrowRight: false,
+            Space: false
+        };
+
+        // Corredores
+        let racers = [];
+        // Obstáculos y Power-ups en la pista
+        let trackItems = [];
+        // Estrellas Turbo proyectiles disparados
+        let projectiles = [];
+        // Partículas decorativas
+        let particles = [];
+
+        // Tiempo transcurrido
+        let gameTime = 0;
+
+        // Selección de personaje
+        function selectCharacter(id) {
+            playerChar = id;
+            document.querySelectorAll('.char-card').forEach(card => {
+                card.classList.remove('border-pink-500', 'bg-white', 'scale-105', 'shadow-lg');
+                card.classList.add('border-transparent');
+            });
+            const activeCard = document.getElementById(`char-${id}`);
+            activeCard.classList.remove('border-transparent');
+            activeCard.classList.add('border-pink-500', 'bg-white', 'scale-105', 'shadow-lg');
+            
+            playSound('brake');
+        }
+
+        // Inicializar seleccionador por defecto
+        selectCharacter('unicornio');
+
+        // Configurar botones táctiles y listeners de teclado
+        window.addEventListener('keydown', (e) => {
+            if (e.code === 'Space') {
+                keys.Space = true;
+                e.preventDefault();
+            }
+            if (e.key in keys) keys[e.key] = true;
+            
+            // Atajos de cambio de carril rápido
+            if (e.key === 'ArrowUp') changePlayerLane(-1);
+            if (e.key === 'ArrowDown') changePlayerLane(1);
+            if (e.key === 'ArrowRight') shootTurbo();
+        });
+
+        window.addEventListener('keyup', (e) => {
+            if (e.code === 'Space') keys.Space = false;
+            if (e.key in keys) keys[e.key] = false;
+        });
+
+        // Controles táctiles en pantalla
+        document.getElementById('btnLaneUp').addEventListener('click', () => changePlayerLane(-1));
+        document.getElementById('btnLaneDown').addEventListener('click', () => changePlayerLane(1));
+        
+        // Botón de Frenar Táctil (Manejo de toque para emular pulsado)
+        const btnBrake = document.getElementById('btnBrake');
+        const setBrake = (val) => { keys.ArrowLeft = val; };
+        btnBrake.addEventListener('mousedown', () => setBrake(true));
+        btnBrake.addEventListener('mouseup', () => setBrake(false));
+        btnBrake.addEventListener('mouseleave', () => setBrake(false));
+        btnBrake.addEventListener('touchstart', (e) => { e.preventDefault(); setBrake(true); });
+        btnBrake.addEventListener('touchend', (e) => { e.preventDefault(); setBrake(false); });
+
+        document.getElementById('btnShoot').addEventListener('click', () => shootTurbo());
+
+        // Iniciar juego
+        function startGame() {
+            document.getElementById('menuScreen').classList.add('hidden');
+            document.getElementById('gameScreen').classList.remove('hidden');
+            document.getElementById('resultsScreen').classList.add('hidden');
+            
+            canvas = document.getElementById('gameCanvas');
+            ctx = canvas.getContext('2d');
+            
+            resizeCanvas();
+            window.addEventListener('resize', resizeCanvas);
+
+            gameState = 'playing';
+            gameTime = 0;
+            trackItems = [];
+            projectiles = [];
+            particles = [];
+            
+            // Crear Corredores
+            racers = Object.keys(CHARACTERS).map((key, index) => {
+                const config = CHARACTERS[key];
+                return {
+                    id: key,
+                    name: config.name,
+                    emoji: config.emoji,
+                    color: config.color,
+                    isPlayer: key === playerChar,
+                    // Estadísticas físicas
+                    baseSpeed: config.baseSpeed,
+                    speed: config.baseSpeed,
+                    brakePower: config.brakePower,
+                    minSpeed: 0.4,
+                    // Posicionamiento en el lienzo (X de carrera, Lane de 0 a 3)
+                    x: 100, 
+                    lane: index,
+                    targetY: getLaneY(index),
+                    y: getLaneY(index),
+                    width: 75,
+                    height: 45,
+                    // Atributos de juego
+                    brakeTemp: 0,
+                    overheated: false,
+                    turboCharge: 100,
+                    status: 'normal', // normal, slow, boost, spun
+                    statusTimer: 0,
+                    finished: false,
+                    finishRank: 0,
+                    wheelsAngle: 0,
+                    carStyle: config.carStyle
+                };
+            });
+
+            // Generar decoración de pista y obstáculos de antemano
+            generateTrackAssets();
+
+            // Iniciar ciclo
+            if (animationFrameId) cancelAnimationFrame(animationFrameId);
+            loop();
+        }
+
+        function resizeCanvas() {
+            if (!canvas) return;
+            const container = canvas.parentElement;
+            canvas.width = container.clientWidth;
+            canvas.height = container.clientHeight;
+        }
+
+        // Obtener la posición Y en pixeles para un carril (0 a 3)
+        function getLaneY(laneIndex) {
+            const laneHeight = canvas ? canvas.height / 4 : 100;
+            return laneHeight * laneIndex + (laneHeight / 2);
+        }
+
+        function changePlayerLane(dir) {
+            const p = racers.find(r => r.isPlayer);
+            if (!p || p.finished) return;
+            let nextLane = p.lane + dir;
+            if (nextLane >= 0 && nextLane <= 3) {
+                p.lane = nextLane;
+                p.targetY = getLaneY(nextLane);
+                playSound('brake');
+            }
+        }
+
+        function shootTurbo() {
+            const p = racers.find(r => r.isPlayer);
+            if (!p || p.finished || p.overheated || p.turboCharge < 100) return;
+            
+            p.turboCharge = 0;
+            projectiles.push({
+                x: p.x + 40,
+                y: p.y,
+                lane: p.lane,
+                speed: p.speed + 6,
+                isPlayer: true
+            });
+            
+            playSound('shoot');
+            
+            // Generar partículas de disparo
+            for (let i = 0; i < 10; i++) {
+                particles.push({
+                    x: p.x + 30,
+                    y: p.y,
+                    vx: -2 - Math.random() * 4,
+                    vy: (Math.random() - 0.5) * 4,
+                    size: 3 + Math.random() * 5,
+                    color: '#fffb00',
+                    alpha: 1,
+                    life: 1
+                });
+            }
+        }
+
+        // Generación de objetos en el mapa
+        function generateTrackAssets() {
+            // Generar obstáculos a lo largo de toda la pista de 4000 metros
+            for (let dist = 300; dist < trackLength - 200; dist += 200 + Math.random() * 150) {
+                const lane = Math.floor(Math.random() * 4);
+                // Tipos: mud (lodo/bueno), snail (caracol/bueno), rainbow (arcoiris/malo), carrot (zanahoria/mala)
+                const rand = Math.random();
+                let type = 'rainbow';
+                if (rand < 0.3) {
+                    type = 'mud';
+                } else if (rand < 0.55) {
+                    type = 'snail';
+                } else if (rand < 0.8) {
+                    type = 'rainbow';
+                } else {
+                    type = 'carrot';
+                }
+
+                trackItems.push({
+                    x: dist,
+                    lane: lane,
+                    type: type,
+                    width: 40,
+                    height: 40,
+                    collected: false
+                });
+            }
+        }
+
+        // --- BUCLE PRINCIPAL DEL JUEGO ---
+        function loop() {
+            if (gameState !== 'playing') return;
+            
+            update();
+            draw();
+            
+            animationFrameId = requestAnimationFrame(loop);
+        }
+
+        // Actualizar física y estados de juego
+        function update() {
+            gameTime++;
+            
+            // Encontrar al jugador para centrar la cámara
+            const player = racers.find(r => r.isPlayer);
+            if (!player) return;
+
+            // Recarga pasiva de Turbo para el jugador
+            if (player.turboCharge < 100) {
+                player.turboCharge = Math.min(100, player.turboCharge + 0.3);
+            }
+
+            // Actualizar corredores
+            racers.forEach(r => {
+                if (r.finished) return;
+
+                // Suavizar transición Y de carril
+                r.targetY = getLaneY(r.lane);
+                r.y += (r.targetY - r.y) * 0.15;
+
+                // Rotación de las ruedas
+                r.wheelsAngle += r.speed * 0.15;
+
+                // Gestión de estados temporales (boost, slow, etc.)
+                if (r.statusTimer > 0) {
+                    r.statusTimer--;
+                    if (r.statusTimer === 0) {
+                        r.status = 'normal';
+                    }
+                }
+
+                // --- SISTEMA DE FRENOS Y CONDUCCIÓN ---
+                let wantingToBrake = false;
+
+                if (r.isPlayer) {
+                    // El jugador frena con Tecla izquierda o Barra o toque
+                    if ((keys.ArrowLeft || keys.Space) && !r.overheated) {
+                        wantingToBrake = true;
+                    }
+
+                    // Sistema de sobrecalentamiento de frenos del jugador
+                    if (wantingToBrake) {
+                        r.brakeTemp = Math.min(100, r.brakeTemp + 0.6);
+                        if (r.brakeTemp >= 100) {
+                            r.overheated = true;
+                            playSound('overheat');
+                        }
+                        if (gameTime % 5 === 0) playSound('brake');
+                    } else {
+                        // Enfriamiento de frenos
+                        r.brakeTemp = Math.max(0, r.brakeTemp - (r.overheated ? 0.4 : 0.8));
+                        if (r.overheated && r.brakeTemp === 0) {
+                            r.overheated = false;
+                        }
+                    }
+                } else {
+                    // INTELIGENCIA ARTIFICIAL (RIVALES)
+                    // Las IA también quieren ir lentas para ganar, por lo que frenan sabiamente
+                    // Tienen un temperamento aleatorio para simular imperfecciones divertidas
+                    const decisionSeed = Math.sin(gameTime * 0.01 + r.id.length);
+                    
+                    // Solo frenan si sus frenos no están sobrecalentados
+                    if (!r.overheated) {
+                        // La IA frena un 70% del tiempo para intentar ser lenta
+                        if (decisionSeed > -0.4) {
+                            wantingToBrake = true;
+                        }
+                    }
+
+                    if (wantingToBrake) {
+                        r.brakeTemp = Math.min(100, r.brakeTemp + 0.5);
+                        if (r.brakeTemp >= 100) r.overheated = true;
+                    } else {
+                        r.brakeTemp = Math.max(0, r.brakeTemp - 0.7);
+                        if (r.overheated && r.brakeTemp === 0) r.overheated = false;
+                    }
+
+                    // IA decide cambiar de carril para esquivar aceleradores o agarrar lodo
+                    if (gameTime % 60 === 0 && Math.random() < 0.4) {
+                        // Buscar ítems cercanos en la pista
+                        const nearestItem = trackItems.find(item => !item.collected && item.x > r.x && item.x < r.x + 300);
+                        if (nearestItem) {
+                            if (nearestItem.type === 'mud' || nearestItem.type === 'snail') {
+                                // Moverse a su carril para frenar
+                                r.lane = nearestItem.lane;
+                            } else {
+                                // Esquivar el turbo acelerador cambiándose a otro carril
+                                if (r.lane === nearestItem.lane) {
+                                    r.lane = (r.lane + (Math.random() > 0.5 ? 1 : -1) + 4) % 4;
+                                }
+                            }
+                        }
+                    }
+
+                    // IA dispara turbo a quien tenga adelante de manera divertida
+                    if (gameTime % 120 === 0 && Math.random() < 0.2) {
+                        const target = racers.find(other => other.lane === r.lane && other.x > r.x && other.x < r.x + 400);
+                        if (target) {
+                            projectiles.push({
+                                x: r.x + 40,
+                                y: r.y,
+                                lane: r.lane,
+                                speed: r.speed + 7,
+                                isPlayer: false
+                            });
+                        }
+                    }
+                }
+
+                // Cálculo de velocidad base
+                let targetSpeed = r.baseSpeed;
+
+                if (wantingToBrake) {
+                    targetSpeed -= r.brakePower * 8; // Aplicar fuerza de freno
+                }
+
+                // Asegurar que no vayan en reversa
+                if (targetSpeed < r.minSpeed) targetSpeed = r.minSpeed;
+
+                // Modificadores de estado físico
+                if (r.status === 'slow') {
+                    targetSpeed = 0.3; // Súper lento (¡excelente para ganar!)
+                } else if (r.status === 'boost') {
+                    targetSpeed = 12.0; // Súper turbo (¡malo para ganar!)
+                } else if (r.status === 'spun') {
+                    targetSpeed = 0.5; // Resbalón de banana
+                }
+
+                // Interpolar suavemente velocidad
+                r.speed += (targetSpeed - r.speed) * 0.1;
+
+                // Avanzar en la pista
+                r.x += r.speed;
+
+                // Límite de Meta
+                if (r.x >= trackLength) {
+                    r.finished = true;
+                    // Contar cuántos llegaron ya
+                    const finishedCount = racers.filter(other => other.finished).length;
+                    r.finishRank = finishedCount; // 1er lugar real en llegar, 2do...
+                }
+
+                // Crear partículas según estado
+                if (r.status === 'boost' && gameTime % 3 === 0) {
+                    particles.push({
+                        x: r.x - 20,
+                        y: r.y + (Math.random() - 0.5) * 20,
+                        vx: -3,
+                        vy: (Math.random() - 0.5) * 2,
+                        size: 4 + Math.random() * 6,
+                        color: `hsl(${(gameTime * 5) % 360}, 100%, 70%)`,
+                        alpha: 1,
+                        life: 0.8
+                    });
+                } else if (wantingToBrake && gameTime % 6 === 0) {
+                    particles.push({
+                        x: r.x - 30,
+                        y: r.y + 15,
+                        vx: -1,
+                        vy: -Math.random(),
+                        size: 3 + Math.random() * 4,
+                        color: '#666',
+                        alpha: 0.6,
+                        life: 0.5
+                    });
+                }
+            });
+
+            // Actualizar Proyectiles (Estrellas Turbo disparadas)
+            projectiles.forEach((p, pIdx) => {
+                p.x += p.speed;
+
+                // Crear rastro de estrella
+                if (gameTime % 2 === 0) {
+                    particles.push({
+                        x: p.x,
+                        y: p.y,
+                        vx: -1,
+                        vy: (Math.random() - 0.5) * 2,
+                        size: 5,
+                        color: '#ffd31d',
+                        alpha: 0.8,
+                        life: 0.5
+                    });
+                }
+
+                // Detectar colisiones con karts
+                racers.forEach(r => {
+                    if (r.finished || r.lane !== p.lane) return;
+                    // Evitar que el disparador se golpee a sí mismo al instante de salir
+                    if (p.isPlayer && r.isPlayer && p.x < r.x + 60) return;
+                    
+                    // Colisión
+                    const dist = Math.abs(r.x - p.x);
+                    if (dist < 40) {
+                        // Impacto: Le da un Turbo Boost indeseado al oponente que golpea
+                        r.status = 'boost';
+                        r.statusTimer = 90; // Aceleración por 1.5 segundos
+                        playSound('boost');
+
+                        // Eliminar proyectil
+                        projectiles.splice(pIdx, 1);
+
+                        // Crear explosión de estrellitas
+                        for (let k = 0; k < 15; k++) {
+                            particles.push({
+                                x: r.x,
+                                y: r.y,
+                                vx: (Math.random() - 0.3) * 8,
+                                vy: (Math.random() - 0.5) * 6,
+                                size: 4 + Math.random() * 8,
+                                color: '#ffd700',
+                                alpha: 1,
+                                life: 1
+                            });
+                        }
+                    }
+                });
+
+                // Eliminar si sale de la cámara
+                if (p.x > player.x + canvas.width) {
+                    projectiles.splice(pIdx, 1);
+                }
+            });
+
+            // Comprobar colisiones de corredores con ítems de la pista
+            racers.forEach(r => {
+                if (r.finished) return;
+                
+                trackItems.forEach(item => {
+                    if (item.collected || item.lane !== r.lane) return;
+                    
+                    const dist = Math.abs(r.x - item.x);
+                    if (dist < 35) {
+                        item.collected = true;
+                        
+                        if (item.type === 'mud' || item.type === 'snail') {
+                            // Freno (¡Súper beneficioso!)
+                            r.status = 'slow';
+                            r.statusTimer = 120; // 2 segundos lentos
+                            playSound('splat');
+                            
+                            for (let k = 0; k < 10; k++) {
+                                particles.push({
+                                    x: r.x,
+                                    y: r.y + 10,
+                                    vx: (Math.random() - 0.5) * 4,
+                                    vy: -Math.random() * 3,
+                                    size: 5 + Math.random() * 8,
+                                    color: '#8B4513', // Color café barro
+                                    alpha: 0.8,
+                                    life: 0.6
+                                });
+                            }
+                        } else if (item.type === 'rainbow' || item.type === 'carrot') {
+                            // Aceleración forzada (¡Negativa para el jugador!)
+                            r.status = 'boost';
+                            r.statusTimer = 90; 
+                            playSound('boost');
+                            
+                            for (let k = 0; k < 15; k++) {
+                                particles.push({
+                                    x: r.x,
+                                    y: r.y,
+                                    vx: -Math.random() * 5,
+                                    vy: (Math.random() - 0.5) * 5,
+                                    size: 4 + Math.random() * 6,
+                                    color: item.type === 'carrot' ? '#ff9233' : '#a2d2ff',
+                                    alpha: 0.9,
+                                    life: 0.8
+                                });
+                            }
+                        }
+                    }
+                });
+            });
+
+            // Actualizar partículas
+            particles.forEach((part, idx) => {
+                part.x += part.vx;
+                part.y += part.vy;
+                part.life -= 0.02;
+                if (part.life <= 0) {
+                    particles.splice(idx, 1);
+                }
+            });
+
+            // --- LÓGICA DE ACTUALIZACIÓN DE UI Y LÍDERES ---
+            updateUI(player);
+
+            // Verificar si todos terminaron la carrera
+            const allFinished = racers.every(r => r.finished);
+            if (allFinished && gameState === 'playing') {
+                endGame();
+            }
+        }
+
+        // Renderizar todos los elementos en pantalla
+        function updateUI(player) {
+            // Actualizar telemetría visual
+            document.getElementById('brakeTempText').innerText = `${Math.floor(player.brakeTemp)}°C`;
+            document.getElementById('brakeTempBar').style.width = `${player.brakeTemp}%`;
+            
+            if (player.overheated) {
+                document.getElementById('overheatAlert').classList.remove('hidden');
+            } else {
+                document.getElementById('overheatAlert').classList.add('hidden');
+            }
+
+            // Turbo
+            document.getElementById('turboChargeBar').style.width = `${player.turboCharge}%`;
+            document.getElementById('turboChargeText').innerText = player.turboCharge >= 100 ? "¡LISTO!" : `${Math.floor(player.turboCharge)}%`;
+            if (player.turboCharge >= 100) {
+                document.getElementById('btnShoot').classList.add('animate-pulse', 'border-yellow-300', 'border-2');
+            } else {
+                document.getElementById('btnShoot').classList.remove('animate-pulse', 'border-yellow-300', 'border-2');
+            }
+
+            // Velocímetro (1 unidad de velocidad de código = ~15 km/h)
+            document.getElementById('speedometer').innerText = `${(player.speed * 12.5).toFixed(1)} km/h`;
+
+            // Actualizar barra de progreso superior de los corredores
+            racers.forEach(r => {
+                const marker = document.getElementById(`progress-${r.id}`);
+                if (marker) {
+                    const percent = Math.min(100, (r.x / trackLength) * 92);
+                    marker.style.left = `${percent}%`;
+                }
+            });
+
+            // CALCULAR TABLA DE POSICIONES INVERSA:
+            // Quien tenga MENOR 'x' (posición de pista) va PRIMERO en la tabla, excepto si ya terminó la carrera.
+            // Para los que terminaron, se asigna su lugar basado en el último en cruzar.
+            // Es decir:
+            // - Si cruzaste la meta primero, tienes Rank 1 en finalizar (lo que significa que eres el 4to en ganar).
+            // - Si cruzaste la meta de último (Rank 4), ¡has ganado el 1er lugar!
+            
+            // Copiar corredores para ordenarlos
+            const sortedRacers = [...racers].sort((a, b) => {
+                if (a.finished && b.finished) {
+                    // Los dos terminaron. Quien cruzó MÁS TARDE (mayor finishRank) va arriba (gana).
+                    return b.finishRank - a.finishRank;
+                }
+                if (a.finished) return 1; // Terminado va abajo del que sigue corriendo
+                if (b.finished) return -1;
+                
+                // Si siguen compitiendo, el que va MÁS ATRÁS (menor X) va arriba (va ganando)
+                return a.x - b.x;
+            });
+
+            // Construir Leaderboard HTML
+            const leaderboardContainer = document.getElementById('leaderboard');
+            leaderboardContainer.innerHTML = '';
+
+            sortedRacers.forEach((r, idx) => {
+                const cardDiv = document.createElement('div');
+                cardDiv.className = `flex items-center justify-between p-2 rounded-xl border ${
+                    r.isPlayer ? 'bg-pink-100 border-pink-400 font-bold' : 'bg-gray-50 border-gray-200'
+                } transition-all duration-300`;
+                
+                let medal = '🥇';
+                if (idx === 1) medal = '🥈';
+                if (idx === 2) medal = '🥉';
+                if (idx === 3) medal = '🐢';
+
+                let subText = r.finished ? `¡Llegó! (#${r.finishRank})` : `${Math.floor(trackLength - r.x)}m para meta`;
+
+                cardDiv.innerHTML = `
+                    <div class="flex items-center gap-2">
+                        <span class="text-lg">${medal}</span>
+                        <span class="text-2xl">${r.emoji}</span>
+                        <div class="text-xs">
+                            <p class="font-bubble text-gray-800">${r.name} ${r.isPlayer ? '(Tú)' : ''}</p>
+                            <p class="text-[10px] text-gray-500">${subText}</p>
+                        </div>
+                    </div>
+                    <span class="text-xs font-bubble ${r.speed > 8 ? 'text-red-500 animate-pulse' : 'text-purple-600'}">
+                        ${(r.speed * 12.5).toFixed(0)} km/h
+                    </span>
+                `;
+                leaderboardContainer.appendChild(cardDiv);
+            });
+        }
+
+        // Fin de la carrera: Mostrar resultados
+        function endGame() {
+            gameState = 'finished';
+            playSound('win');
+            
+            // Clasificación final invertida: el último en cruzar (Rank 4) es 1°, el primero (Rank 1) es 4°.
+            const sortedResults = [...racers].sort((a, b) => b.finishRank - a.finishRank);
+            
+            // Asignar podio en pantalla
+            document.getElementById('podium1-name').innerText = sortedResults[0].name + (sortedResults[0].isPlayer ? ' (Tú)' : '');
+            document.getElementById('podium1-icon').innerText = sortedResults[0].emoji;
+
+            document.getElementById('podium2-name').innerText = sortedResults[1].name + (sortedResults[1].isPlayer ? ' (Tú)' : '');
+            document.getElementById('podium2-icon').innerText = sortedResults[1].emoji;
+
+            document.getElementById('podium3-name').innerText = sortedResults[2].name + (sortedResults[2].isPlayer ? ' (Tú)' : '');
+            document.getElementById('podium3-icon').innerText = sortedResults[2].emoji;
+
+            document.getElementById('podium4-name').innerText = `¡${sortedResults[3].name} cruzó primero! Acabó en la posición número 4.`;
+
+            // Mostrar Pantalla de Resultados
+            document.getElementById('gameScreen').classList.add('hidden');
+            document.getElementById('resultsScreen').classList.remove('hidden');
+        }
+
+        function restartGame() {
+            startGame();
+        }
+
+        function goToMenu() {
+            document.getElementById('resultsScreen').classList.add('hidden');
+            document.getElementById('gameScreen').classList.add('hidden');
+            document.getElementById('menuScreen').classList.remove('hidden');
+            gameState = 'menu';
+        }
+
+        // --- SISTEMA DE DIBUJO CON CANVAS 2D ---
+        function draw() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            const player = racers.find(r => r.isPlayer);
+            if (!player) return;
+
+            // La cámara sigue al jugador para que el jugador siempre se mantenga centrado en la pantalla horizontalmente
+            // Pero no dejamos que la cámara retroceda más allá del inicio de pista
+            const cameraX = Math.max(0, player.x - canvas.width * 0.3);
+
+            // 1. DIBUJAR FONDO MULTICOLOR PARALLAX
+            drawParallaxBackground(cameraX);
+
+            // 2. DIBUJAR PISTA DE CARRERAS (ARCOÍRIS)
+            drawRainbowTrack(cameraX);
+
+            // 3. DIBUJAR OBSTÁCULOS E ÍTEMS EN LA PISTA
+            drawTrackItems(cameraX);
+
+            // 4. DIBUJAR PROYECTILES
+            drawProjectiles(cameraX);
+
+            // 5. DIBUJAR PARTÍCULAS
+            drawParticles(cameraX);
+
+            // 6. DIBUJAR PILOTOS Y SUS KARTS
+            drawKarts(cameraX);
+
+            // 7. DIBUJAR META FINAL Y LÍNEA DE SALIDA
+            drawLines(cameraX);
+        }
+
+        function drawParallaxBackground(cameraX) {
+            // Un degradado pastel para el cielo
+            const skyGrad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+            skyGrad.addColorStop(0, '#ffd3e8');
+            skyGrad.addColorStop(1, '#d4f0fc');
+            ctx.fillStyle = skyGrad;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // Nubes flotando (Fondo lejano parallax)
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.7)';
+            for (let i = 0; i < 6; i++) {
+                const cloudX = ((i * 400) - (cameraX * 0.1)) % (canvas.width + 200);
+                const actualX = cloudX < -100 ? cloudX + canvas.width + 200 : cloudX;
+                drawCloud(actualX, 40 + (i % 2) * 30, 40 + (i * 5) % 20);
+            }
+
+            // Colinas de dulces de fondo (Midground)
+            ctx.fillStyle = '#b5e7a0';
+            ctx.beginPath();
+            for (let x = 0; x < canvas.width + 100; x += 10) {
+                const hillY = canvas.height * 0.85 + Math.sin((x + cameraX * 0.2) * 0.005) * 35;
+                if (x === 0) ctx.moveTo(x, hillY);
+                else ctx.lineTo(x, hillY);
+            }
+            ctx.lineTo(canvas.width, canvas.height);
+            ctx.lineTo(0, canvas.height);
+            ctx.fill();
+        }
+
+        function drawCloud(cx, cy, size) {
+            ctx.beginPath();
+            ctx.arc(cx, cy, size, 0, Math.PI * 2);
+            ctx.arc(cx + size * 0.6, cy - size * 0.2, size * 0.8, 0, Math.PI * 2);
+            ctx.arc(cx + size * 1.2, cy, size * 0.6, 0, Math.PI * 2);
+            ctx.fill();
+        }
+
+        function drawRainbowTrack(cameraX) {
+            // El asfalto abarca toda la pantalla vertical de 4 carriles
+            const trackY = 0;
+            const trackHeight = canvas.height;
+            const laneHeight = trackHeight / 4;
+
+            // Carretera de Arcoíris
+            const colors = ['#ffadad', '#ffd6a5', '#fdffb6', '#caffbf', '#9bf6ff', '#a0c4ff'];
+            const stripeHeight = trackHeight / colors.length;
+
+            for (let i = 0; i < colors.length; i++) {
+                ctx.fillStyle = colors[i];
+                ctx.fillRect(0, i * stripeHeight, canvas.width, stripeHeight + 2);
+            }
+
+            // Líneas divisorias de carriles (Líneas punteadas)
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.9)';
+            ctx.lineWidth = 4;
+            ctx.setLineDash([20, 20]);
+            
+            for (let l = 1; l < 4; l++) {
+                ctx.beginPath();
+                ctx.moveTo(0, l * laneHeight);
+                ctx.lineTo(canvas.width, l * laneHeight);
+                ctx.stroke();
+            }
+            ctx.setLineDash([]); // Reset
+        }
+
+        function drawLines(cameraX) {
+            // Salida
+            if (cameraX < 300) {
+                const startX = 150 - cameraX;
+                ctx.strokeStyle = '#fff';
+                ctx.lineWidth = 12;
+                ctx.beginPath();
+                ctx.moveTo(startX, 0);
+                ctx.lineTo(startX, canvas.height);
+                ctx.stroke();
+
+                // Cuadrícula de salida
+                ctx.fillStyle = '#000';
+                for (let y = 0; y < canvas.height; y += 40) {
+                    ctx.fillRect(startX - 6, y + (y % 80 === 0 ? 0 : 20), 12, 20);
+                }
+            }
+
+            // Meta Final
+            const finishX = trackLength - cameraX;
+            if (finishX > -100 && finishX < canvas.width + 100) {
+                // Arco de Meta Multicolor gigante
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+                ctx.fillRect(finishX - 10, 0, 20, canvas.height);
+
+                // Cuadros blanco y negro
+                ctx.fillStyle = '#000';
+                for (let y = 0; y < canvas.height; y += 30) {
+                    ctx.fillRect(finishX - 10, y, 10, 15);
+                    ctx.fillRect(finishX, y + 15, 10, 15);
+                }
+
+                // Letrero de Meta
+                ctx.save();
+                ctx.translate(finishX, canvas.height / 2);
+                ctx.rotate(-Math.PI / 2);
+                ctx.fillStyle = '#ff007f';
+                ctx.font = 'bold 30px "Fredoka One", cursive';
+                ctx.textAlign = 'center';
+                ctx.shadowColor = '#fff';
+                ctx.shadowBlur = 10;
+                ctx.fillText('🏁 FINISH (¡PERDEDOR!) 🏁', 0, 5);
+                ctx.restore();
+            }
+        }
+
+        function drawTrackItems(cameraX) {
+            trackItems.forEach(item => {
+                if (item.collected) return;
+                
+                const drawX = item.x - cameraX;
+                // Dibujar solo si está en pantalla
+                if (drawX < -50 || drawX > canvas.width + 50) return;
+
+                const itemY = getLaneY(item.lane);
+
+                ctx.save();
+                ctx.translate(drawX, itemY);
+
+                if (item.type === 'mud') {
+                    // Charco de Lodo (Bueno - Frena)
+                    ctx.fillStyle = '#8B5A2B';
+                    ctx.beginPath();
+                    ctx.ellipse(0, 0, 25, 15, 0, 0, Math.PI * 2);
+                    ctx.fill();
+                    // Burbujas en el lodo
+                    ctx.fillStyle = '#5C3818';
+                    ctx.beginPath();
+                    ctx.arc(-8, -2, 4, 0, Math.PI * 2);
+                    ctx.arc(6, 4, 3, 0, Math.PI * 2);
+                    ctx.fill();
+                    // Texto
+                    ctx.fillStyle = '#fff';
+                    ctx.font = 'bold 10px Quicksand';
+                    ctx.textAlign = 'center';
+                    ctx.fillText('⚡ LODO', 0, 4);
+
+                } else if (item.type === 'snail') {
+                    // Caracol Lento (Bueno - Frena mucho)
+                    ctx.font = '30px serif';
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText('🐌', 0, 0);
+
+                } else if (item.type === 'rainbow') {
+                    // Flecha Arcoíris (Malo - Acelera)
+                    // Dibujar flecha brillante
+                    ctx.shadowColor = '#00ffff';
+                    ctx.shadowBlur = 10;
+                    ctx.fillStyle = '#ff007f';
+                    ctx.beginPath();
+                    ctx.moveTo(-15, -10);
+                    ctx.lineTo(5, -10);
+                    ctx.lineTo(5, -18);
+                    ctx.lineTo(20, 0);
+                    ctx.lineTo(5, 18);
+                    ctx.lineTo(5, 10);
+                    ctx.lineTo(-15, 10);
+                    ctx.closePath();
+                    ctx.fill();
+                    
+                    // Rayitas amarillas traseras
+                    ctx.fillStyle = '#ffd31d';
+                    ctx.fillRect(-22, -6, 5, 12);
+
+                } else if (item.type === 'carrot') {
+                    // Zanahoria Aceleradora (Mala)
+                    ctx.font = '30px serif';
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText('🥕', 0, 0);
+                }
+
+                ctx.restore();
+            });
+        }
+
+        function drawProjectiles(cameraX) {
+            projectiles.forEach(p => {
+                const drawX = p.x - cameraX;
+                const drawY = getLaneY(p.lane);
+                
+                ctx.save();
+                ctx.translate(drawX, drawY);
+                // Dibujar estrella brillante girando
+                ctx.rotate(gameTime * 0.15);
+                
+                ctx.fillStyle = '#ffd700';
+                ctx.strokeStyle = '#fff';
+                ctx.lineWidth = 2;
+                
+                // Dibujar estrella de 5 puntas
+                ctx.beginPath();
+                for (let i = 0; i < 5; i++) {
+                    ctx.lineTo(Math.cos((18 + i * 72) * Math.PI / 180) * 16, -Math.sin((18 + i * 72) * Math.PI / 180) * 16);
+                    ctx.lineTo(Math.cos((54 + i * 72) * Math.PI / 180) * 8, -Math.sin((54 + i * 72) * Math.PI / 180) * 8);
+                }
+                ctx.closePath();
+                ctx.fill();
+                ctx.stroke();
+                
+                ctx.restore();
+            });
+        }
+
+        function drawParticles(cameraX) {
+            particles.forEach(p => {
+                ctx.save();
+                ctx.globalAlpha = p.alpha * p.life;
+                ctx.fillStyle = p.color;
+                ctx.beginPath();
+                ctx.arc(p.x - cameraX, p.y, p.size, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            });
+        }
+
+        function drawKarts(cameraX) {
+            racers.forEach(r => {
+                const drawX = r.x - cameraX;
+                const drawY = r.y;
+                
+                ctx.save();
+                ctx.translate(drawX, drawY);
+
+                // Si está mareado por girar
+                if (r.status === 'spun') {
+                    ctx.rotate(gameTime * 0.2);
+                }
+
+                // --- DIBUJAR CHASIS DEL KART ---
+                // Sombra del auto
+                ctx.fillStyle = 'rgba(0,0,0,0.2)';
+                ctx.beginPath();
+                ctx.ellipse(0, 15, 32, 10, 0, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Llantas (Giran)
+                ctx.fillStyle = '#333';
+                ctx.strokeStyle = '#fff';
+                ctx.lineWidth = 1.5;
+                
+                // Llanta Trasera
+                ctx.save();
+                ctx.translate(-22, 14);
+                ctx.rotate(r.wheelsAngle);
+                ctx.beginPath();
+                ctx.arc(0, 0, 9, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.stroke();
+                // Rayas de rueda para ver rotación
+                ctx.beginPath();
+                ctx.moveTo(-9, 0); ctx.lineTo(9, 0);
+                ctx.stroke();
+                ctx.restore();
+
+                // Llanta Delantera
+                ctx.save();
+                ctx.translate(22, 14);
+                ctx.rotate(r.wheelsAngle);
+                ctx.beginPath();
+                ctx.arc(0, 0, 9, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.stroke();
+                ctx.beginPath();
+                ctx.moveTo(-9, 0); ctx.lineTo(9, 0);
+                ctx.stroke();
+                ctx.restore();
+
+                // Cuerpo del Carro de Madera, Concha o Metálico según estilo
+                if (r.carStyle === 'pink') {
+                    // Chasis Unicornio (Color fucsia/rosa con estrellas)
+                    ctx.fillStyle = '#ff75a0';
+                    ctx.beginPath();
+                    ctx.roundRect(-28, -8, 56, 18, 8);
+                    ctx.fill();
+                    // Alerón
+                    ctx.fillStyle = '#fce38a';
+                    ctx.fillRect(-28, -14, 6, 8);
+                    ctx.fillStyle = '#ff75a0';
+                    ctx.fillRect(-32, -18, 12, 5);
+                } else if (r.carStyle === 'teal') {
+                    // Chasis Concha Sirena (Forma de caracol o concha marina)
+                    ctx.fillStyle = '#3ca59d';
+                    ctx.beginPath();
+                    ctx.ellipse(0, 2, 28, 11, 0, 0, Math.PI * 2);
+                    ctx.fill();
+                    // Detalle de concha
+                    ctx.fillStyle = '#7de3db';
+                    ctx.beginPath();
+                    ctx.arc(-14, -2, 10, 0, Math.PI, true);
+                    ctx.fill();
+                } else if (r.carStyle === 'orange') {
+                    // Chasis Gato (Huellitas y diseño de gato)
+                    ctx.fillStyle = '#ff9f43';
+                    ctx.beginPath();
+                    ctx.roundRect(-28, -6, 56, 16, 6);
+                    ctx.fill();
+                    // Alerón con orejas
+                    ctx.fillStyle = '#ee5253';
+                    ctx.beginPath();
+                    ctx.moveTo(-24, -6);
+                    ctx.lineTo(-28, -14);
+                    ctx.lineTo(-20, -6);
+                    ctx.fill();
+                } else {
+                    // Chasis Tronco rústico del Capibara
+                    ctx.fillStyle = '#8B5A2B';
+                    ctx.beginPath();
+                    ctx.roundRect(-28, -6, 56, 16, 4);
+                    ctx.fill();
+                    // Textura de madera
+                    ctx.strokeStyle = '#5c3818';
+                    ctx.lineWidth = 2;
+                    ctx.beginPath();
+                    ctx.moveTo(-20, -2); ctx.lineTo(20, -2);
+                    ctx.moveTo(-15, 4); ctx.lineTo(15, 4);
+                    ctx.stroke();
+                }
+
+                // --- DIBUJAR VOLANTE ---
+                ctx.strokeStyle = '#222';
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.moveTo(8, 0);
+                ctx.lineTo(12, -8);
+                ctx.stroke();
+                ctx.fillStyle = '#555';
+                ctx.beginPath();
+                ctx.arc(12, -8, 5, 0, Math.PI * 2);
+                ctx.fill();
+
+                // --- DIBUJAR AL CONDUCTOR (EMOJI / CARA) ---
+                ctx.font = '34px serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                // El piloto asoma su cabeza sobre el volante
+                ctx.fillText(r.emoji, 0, -14);
+
+                // --- SEÑALIZADOR DE JUGADOR ---
+                if (r.isPlayer) {
+                    ctx.font = 'bold 11px Fredoka One, cursive';
+                    ctx.fillStyle = '#ff007f';
+                    ctx.strokeStyle = '#fff';
+                    ctx.lineWidth = 3;
+                    ctx.textAlign = 'center';
+                    ctx.strokeText('TÚ', 0, -36);
+                    ctx.fillText('TÚ', 0, -36);
+                    
+                    // Flechita indicadora
+                    ctx.fillStyle = '#ff007f';
+                    ctx.beginPath();
+                    ctx.moveTo(-5, -28);
+                    ctx.lineTo(5, -28);
+                    ctx.lineTo(0, -23);
+                    ctx.closePath();
+                    ctx.fill();
+                }
+
+                // Brillo de escudo / boost
+                if (r.status === 'boost') {
+                    ctx.strokeStyle = '#ffd700';
+                    ctx.lineWidth = 3;
+                    ctx.beginPath();
+                    ctx.arc(0, -6, 32, 0, Math.PI * 2);
+                    ctx.stroke();
+                } else if (r.status === 'slow') {
+                    // Lodo adherido
+                    ctx.fillStyle = 'rgba(139, 90, 43, 0.7)';
+                    ctx.beginPath();
+                    ctx.arc(-10, 8, 8, 0, Math.PI * 2);
+                    ctx.arc(15, 6, 6, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                ctx.restore();
+            });
+        }
+    </script>
+</body>
+</html>
